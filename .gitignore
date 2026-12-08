@@ -1,0 +1,15 @@
+# personal data and submission files: never commit
+source/private/
+dist_private/
+private/
+*.private.*
+# build and local state
+__pycache__/
+.pytest_cache/
+.vs/
+build/
+runtime/python/
+Results_*.zip
+Adaptive_Traffic_Windows*.zip
+# large generated demo (rebuild with Build_Demo.cmd)
+demo/Traffic_Demo.html
