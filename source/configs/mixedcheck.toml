@@ -1,0 +1,13 @@
+profile = "mixedcheck"
+# Cheap diagnostic: NO training. Evaluates only Fixed-Time 30 s and supplementary Fixed-Time 15 s on
+# balanced, surge (heavy asymmetric) and mixed (cars + buses + pickups + microbuses + box trucks + semis).
+# Purpose: check whether these scenarios leave room for adaptive control to beat a fast fixed cycle.
+[train]
+decisions = 1000
+policy_seeds = [101]
+scenarios = ["balanced"]
+algorithms = []
+[eval]
+scenarios = ["balanced", "surge", "mixed"]
+heldout_seeds = [2001, 2002, 2003, 2004, 2005]
+extra_baselines = ["fixed_time_15"]

@@ -1,0 +1,20 @@
+profile = "neuralcheck"
+# Diagnostic profile (supplementary, not part of the base spec).
+# Question: why does PPO collapse to "toggle at min green" (identical to fixed_time_15)?
+# Tries the three neural controllers with 1 policy seed, 5x higher entropy bonus (0.05 vs 0.01), 10 PPO epochs (vs 4),
+# on balanced and surge. First real SUMO run of A2C and MAPPO. Same 15000-decision budget as "adaptive".
+[reward]
+switch_penalty = 0.1
+[neural]
+ent = 0.05
+ppo_epochs = 10   # 4 -> 10 passes over each 128-decision rollout (PPO and MAPPO; A2C has a single update)
+[train]
+decisions = 15000
+policy_seeds = [101]
+scenarios = ["balanced", "surge"]
+algorithms = ["ppo", "a2c", "mappo"]
+[eval]
+scenarios = ["balanced", "surge"]
+export_scenarios = ["balanced", "surge"]
+heldout_seeds = [2001, 2002, 2003]
+extra_baselines = ["fixed_time_15"]

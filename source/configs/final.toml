@@ -1,0 +1,24 @@
+profile = "final"
+# Controllers: Q-Learning, SARSA, PPO (A2C and MAPPO stay implemented but are not part of the reported comparison).
+#
+# Supplementary additions (label them as such in the report):
+#   * scenario "surge" (major axis flips midway) is the only scenario where adaptivity can beat a fixed cycle
+#   * switch_penalty = 0.1 shapes the TRAINING reward only; evaluation reward and the primary metric stay raw
+#   * PPO entropy 0.05 and 10 epochs per batch (found in the neuralcheck/ppocheck runs; they only affect PPO)
+[reward]
+switch_penalty = 0.1
+[neural]
+ent = 0.05
+ppo_epochs = 10
+[train]
+decisions = 30000
+policy_seeds = [101, 102, 103]
+scenarios = ["light", "balanced", "rush", "surge"]
+algorithms = ["q_learning", "sarsa", "ppo"]
+[eval]
+# "mixed" (cars, buses, pickups, microbuses, trucks) is evaluated only: the controllers never train on it (generalisation test)
+scenarios = ["light", "balanced", "rush", "surge", "mixed"]
+# every scenario gets replays in the demo (5 runs each: fixed_time, fixed_time_15, Q-Learning, SARSA, PPO); the demo HTML will be large
+export_scenarios = ["light", "balanced", "rush", "surge", "mixed"]
+heldout_seeds = [2001, 2002, 2003, 2004, 2005]
+extra_baselines = ["fixed_time_15"]

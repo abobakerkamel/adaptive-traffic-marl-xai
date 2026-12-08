@@ -1,0 +1,14 @@
+# Direct dependencies. A fully pinned requirements.lock must be generated on a machine with network access:
+#   python -m pip freeze > requirements.lock   (see docs/architecture.md)
+numpy>=1.26
+torch>=2.2
+gymnasium>=0.29
+pettingzoo>=1.24
+fastapi>=0.110
+uvicorn>=0.27
+matplotlib>=3.8
+pytest>=8
+eclipse-sumo>=1.19
+traci>=1.19
+sumolib>=1.19
+playwright>=1.40   # optional: browser tests and PDF export

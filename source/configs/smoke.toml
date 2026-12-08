@@ -1,0 +1,12 @@
+profile = "smoke"
+[sim]
+horizon = 180
+warmup = 30
+depart_end = 150
+[train]
+decisions = 64
+policy_seeds = [101]
+scenarios = ["balanced"]
+[eval]
+scenarios = ["balanced"]
+heldout_seeds = [2001]

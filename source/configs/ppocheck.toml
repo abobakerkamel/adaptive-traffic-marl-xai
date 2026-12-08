@@ -1,0 +1,18 @@
+profile = "ppocheck"
+# Confirmation run (supplementary): is the PPO improvement in "surge" reproducible across policy seeds?
+# Same settings as neuralcheck (entropy 0.05, 10 PPO epochs, switch penalty 0.1, 15000 decisions), PPO only, 3 policy seeds.
+[reward]
+switch_penalty = 0.1
+[neural]
+ent = 0.05
+ppo_epochs = 10
+[train]
+decisions = 15000
+policy_seeds = [101, 102, 103]
+scenarios = ["balanced", "surge"]
+algorithms = ["ppo"]
+[eval]
+scenarios = ["balanced", "surge"]
+export_scenarios = ["balanced", "surge"]
+heldout_seeds = [2001, 2002, 2003]
+extra_baselines = ["fixed_time_15"]

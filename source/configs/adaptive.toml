@@ -1,0 +1,17 @@
+profile = "adaptive"
+# Supplementary profile (deviates from the base spec; report it as such):
+# - training reward is shaped by a per-switch penalty (reported eval reward stays unshaped)
+# - adds the "surge" scenario: heavy asymmetric demand whose major axis flips mid-episode
+[reward]
+switch_penalty = 0.1
+[train]
+decisions = 15000
+policy_seeds = [101, 102]
+scenarios = ["balanced", "rush", "surge"]
+algorithms = ["q_learning", "sarsa", "ppo"]
+[eval]
+# "mixed" is EVALUATED but not trained on (tests generalisation to a vehicle mix the agents never saw)
+scenarios = ["balanced", "rush", "surge", "mixed"]
+export_scenarios = ["balanced", "surge", "mixed"]   # scenarios selectable in the demo
+heldout_seeds = [2001, 2002, 2003]
+extra_baselines = ["fixed_time_15"]

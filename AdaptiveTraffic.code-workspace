@@ -1,0 +1,1 @@
+{ "folders": [ { "path": "." } ], "settings": { "python.defaultInterpreterPath": "${env:LOCALAPPDATA}/ATv/Scripts/python.exe" } }

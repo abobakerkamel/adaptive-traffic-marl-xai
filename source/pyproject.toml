@@ -1,0 +1,8 @@
+[project]
+name = "traffic_rl"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = ["numpy", "torch", "gymnasium", "pettingzoo", "fastapi", "uvicorn", "matplotlib", "traci", "sumolib", "pytest"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

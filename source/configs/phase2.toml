@@ -1,0 +1,10 @@
+profile = "phase2"
+[train]
+decisions = 15000
+policy_seeds = [101, 102]
+scenarios = ["balanced", "rush"]
+algorithms = ["q_learning", "sarsa", "ppo"]
+[eval]
+scenarios = ["balanced", "rush"]
+heldout_seeds = [2001, 2002, 2003]
+extra_baselines = ["fixed_time_15"]
