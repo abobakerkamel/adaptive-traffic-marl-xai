@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/banner.png" alt="Adaptive Traffic Signal Control with Multi-Agent RL and Explainable AI" width="100%">
+</p>
+
 # Adaptive Traffic Signal Control with Multi-Agent RL and Explainable AI
 
 ![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
@@ -8,6 +12,10 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%20launchers-0078D6)
 
 Four signalised intersections in a SUMO 2x2 network, one learning agent per junction, and a full pipeline around them: a safety layer, a paired-comparison evaluation, three explainability methods, and an interactive 2.5D control-center viewer that replays every recorded decision.
+
+**In 30 seconds:** we trained three reinforcement-learning agents (Q-Learning, SARSA, PPO) to run four connected traffic lights in SUMO, replayed identical traffic for every controller, and compared them with fixed-time signals using paired statistics. All three cut waiting time by about 33% to 70% against the specified 30 s fixed timer in every scenario, and every decision they make can be explained and replayed in a 3D viewer.
+
+<!-- Demo video: add the LinkedIn/YouTube link here, e.g. [Watch the 3-minute demo](https://...) -->
 
 The project asks a question most signal-control demos skip: **when does learning actually beat a simple fixed timing, and how do we know?**
 
@@ -28,6 +36,8 @@ Mean stationary wait of the entered cohort, in seconds (lower is better). Every 
 | **surge** (main axis flips mid-run) | 29.6 | 35.1 | 19.8 | **14.7** | 19.9 |
 
 \* Fixed-Time 15 s is an extra baseline we added ourselves (see below).
+
+![Mean wait per vehicle by scenario and controller](docs/images/results_mean_wait.png)
 
 **What this says, honestly**
 
