@@ -189,4 +189,4 @@ Three additions beyond the original plan are labelled as such in the report: the
 
 ## License
 
-No license has been chosen yet. Add one before making the repository public.
+MIT. See [LICENSE](LICENSE).

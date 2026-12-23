@@ -1,0 +1,9 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Demo (offline)", "type": "node-terminal", "request": "launch", "command": "Start_Demo.cmd" },
+    { "name": "Full Local", "type": "node-terminal", "request": "launch", "command": "Start_Full_Local.cmd" },
+    { "name": "Python: doctor", "type": "debugpy", "request": "launch", "module": "traffic_rl", "args": ["doctor"], "cwd": "${workspaceFolder}/source", "env": { "PYTHONPATH": "${workspaceFolder}/source/src" } },
+    { "name": "Python: serve", "type": "debugpy", "request": "launch", "module": "traffic_rl", "args": ["serve"], "cwd": "${workspaceFolder}/source", "env": { "PYTHONPATH": "${workspaceFolder}/source/src" } }
+  ]
+}

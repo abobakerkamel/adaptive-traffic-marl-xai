@@ -1,2 +1,0 @@
-# Submission
-Private bundle (contains student IDs, do not publish): `python -m traffic_rl submission --out <dir> --phase2-dir data/phase2 --phase3-dir data/final` creates `Phase 1/`, `Phase 2/`, `Phase 3/` as required. Phase 1 PDFs are a labelled reconstruction unless the original approved PDF is copied in. Reports are generated from `summary.json`; PDF export needs Playwright+Chromium (otherwise Markdown is written). Upload to one Drive folder and submit via https://forms.gle/VkamjHKQNzzcj26N9 only after your own review: no upload or form submission was performed.

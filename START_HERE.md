@@ -16,7 +16,7 @@
 2. دوس مرتين على **`Setup_Full_Local.cmd`** (محتاج إنترنت مرة واحدة: بينزّل المكتبات و SUMO من pip). البيئة بتتحط في مسار قصير `%LOCALAPPDATA%\ATv` عشان حد المسارات الطويلة في ويندوز؛ لو عندك فولدر `runtime\venv` قديم من محاولة فاشلة امسحه.
 3. دوس على **`Generate_Results.cmd smoke`** للتجربة السريعة (دقايق). 
    للنتائج الكاملة: `Generate_Results.cmd phase2` ثم `Generate_Results.cmd final` (ساعات على CPU، بيكمل من حيث وقف لو اتقفل).
-   `final` = Q-Learning وSARSA وPPO مقابل Fixed-Time، على light وbalanced وrush **وsurge**، بعقوبة تبديل 0.1 وPPO بـentropy 0.05 و10 epochs. سيناريو surge والعقوبة وإعدادات PPO إضافات تكميلية خارج المواصفات الأصلية وبتتعلّم كده في التقرير. الميزانية 30000 قرار موزّعة على السيناريوهات الأربعة. الديمو بيصدّر rush وsurge بس. شغّله بـ`Generate_Results.cmd final 6`.
+   `final` = Q-Learning وSARSA وPPO مقابل Fixed-Time، على light وbalanced وrush **وsurge**، بعقوبة تبديل 0.1 وPPO بـentropy 0.05 و10 epochs. سيناريو surge والعقوبة وإعدادات PPO إضافات تكميلية خارج المواصفات الأصلية وبتتعلّم كده في التقرير. الميزانية 30000 قرار موزّعة على السيناريوهات الأربعة. الديمو بيصدّر الخمس سيناريوهات (light وbalanced وrush وsurge وmixed). شغّله بـ`Generate_Results.cmd final 6`.
    ملف إضافي (الديمو فيه قايمة Scenario: balanced وsurge وmixed): `Generate_Results.cmd adaptive 6` بيجرّب عقوبة تبديل + سيناريو surge (تعديل عن المواصفات، يتذكر في التقرير).
    اختبار سريع من غير تدريب: `Generate_Results.cmd mixedcheck 6` بيقيس الإشارتين الثابتتين على سيناريو الشاحنات (mixed) وsurge.
    تجربة الشبكات العصبية (PPO وA2C وMAPPO): `Generate_Results.cmd neuralcheck 6` (حوالي 35-45 دقيقة)، بتختبر ليه PPO بيطلع زي الإشارة 15 ثانية.

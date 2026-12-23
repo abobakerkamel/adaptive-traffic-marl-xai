@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Demo (offline)", "type": "shell", "command": "${workspaceFolder}\\Start_Demo.cmd" },
+    { "label": "Full Local", "type": "shell", "command": "${workspaceFolder}\\Start_Full_Local.cmd" },
+    { "label": "Stop local", "type": "shell", "command": "${workspaceFolder}\\Stop_Local.cmd" },
+    { "label": "Generate results (smoke)", "type": "shell", "command": "${workspaceFolder}\\Generate_Results.cmd smoke" }
+  ]
+}
